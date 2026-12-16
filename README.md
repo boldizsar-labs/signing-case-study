@@ -297,8 +297,9 @@ Large files, B-LTA, public test TSA, upload and download included:
 | 1 GB PDF | 125-180 s | 67 s |
 | 1.5 GB PDF | 213-246 s | 105 s |
 
-The desktop is about twice as fast on large files. There the disk is the limit (about 120 MB/s read and
-80 MB/s write on SATA), not the CPU.
+The desktop is about twice as fast on large files. With two 1.5 GB files signed at once, the CPU was mostly
+idle and the SSD moved about 120 MB/s read and 80 MB/s write, so the disk, not the CPU, seems to be the limit
+there.
 
 The target of 100,000 signatures a day averages 1.2/s over 24 hours, or about 3.5/s over a working day. The
 laptop's load test exceeds this by a wide margin. In production the TSA contract is the limit: B-LTA needs two
