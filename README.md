@@ -27,7 +27,6 @@ was learned on the way.
 - [Measurements](#measurements)
 - [Security](#security)
 - [Deployment](#deployment)
-- [Quality](#quality)
 - [Limitations and next steps](#limitations-and-next-steps)
 - [Technology](#technology)
 
@@ -368,19 +367,6 @@ The service was not deployed to Kubernetes, but it was designed for more than on
   records the real client address.
 - **Per-instance limits** (large-file slots, memory budget, circuit breakers, OCSP cache) multiply with the
   number of replicas. The pod memory limit and the JVM heap should be set together.
-
-## Quality
-
-- **Tests.** About 210 tests in the service (unit, API, database, and live tests against the Microsec test
-  services when enabled), 30 in the web application and 36 in the Bridge.
-- **Review.** Before publishing, all three code bases went through a strict review. It found real bugs:
-  - a personal session that hung forever after a rejected first step;
-  - abandoned approval sessions whose files were never deleted;
-  - two client library copies that had drifted apart;
-  - an error classifier that matched the word "Signer" inside a Java class name and reported a wrong
-    certificate.
-
-  They were fixed with regression tests.
 
 ## Limitations and next steps
 
