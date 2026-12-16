@@ -21,6 +21,7 @@ was learned on the way.
 - [What it does](#what-it-does)
 - [Screenshots](#screenshots)
 - [Architecture](#architecture)
+- [API overview](API.md) (separate page)
 - [Key decisions](#key-decisions)
 - [Pitfalls worth knowing](#pitfalls-worth-knowing)
 - [Measurements](#measurements)
@@ -141,7 +142,7 @@ flowchart LR
 
 **sign-service** is one process: REST API and signing workers share a PostgreSQL job queue. Workers take jobs
 with `FOR UPDATE SKIP LOCKED`, so several instances can share one database. Documents are stored as files, and
-the queue holds only references and hashes.
+the queue holds only references and hashes. The REST API is summarised in [API.md](API.md).
 
 **Direct Signer** never signs anything itself. It keeps users, sessions and the files of the last 24 hours, and
 sends work to the service with its API key. The Bridge reaches the service's approval endpoints through the web
