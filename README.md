@@ -15,6 +15,9 @@ Hungarian qualified trust service provider. It is not in production, but it was 
 source code is private. This repository describes what the system does, why it is built the way it is, and what
 was learned on the way.
 
+The architecture, the design and the decisions described here are my own. The code was written with AI
+assistance.
+
 ## Contents
 
 - [Background](#background)
